@@ -48,3 +48,4 @@ CertiVerify is an academic demonstration project
 for managing and verifying sample certificates.
 
 Sample certificates are not official credentials.
+Added contribution information and project updates.
