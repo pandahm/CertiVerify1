@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | CertiVerify{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div>
+        <span class="eyebrow">CERTIFICATE MANAGEMENT SYSTEM</span>
+        <h1>Welcome to CertiVerify</h1>
+        <p>Generate, manage and verify digital certificates in one place.</p>
+        <a href="{{ url_for('generate') }}" class="button">
+            + Generate Certificate
+        </a>
+    </div>
+    <div class="hero-mark">CV</div>
+</section>
+
+<section class="stats-grid">
+    <div class="stat-card">
+        <span>Total Certificates</span>
+        <h2>{{ total }}</h2>
+        <small>Generated records</small>
+    </div>
+
+    <div class="stat-card">
+        <span>Verification</span>
+        <h2>Available</h2>
+        <small>Check certificate IDs</small>
+    </div>
+
+    <div class="stat-card">
+        <span>PDF Download</span>
+        <h2>Available</h2>
+        <small>Download sample certificates</small>
+    </div>
+</section>
+
+<section class="section-title">
+    <span class="eyebrow">QUICK ACCESS</span>
+    <h2>Manage your certificates</h2>
+</section>
+
+<section class="quick-grid">
+    <a href="{{ url_for('generate') }}" class="quick-card">
+        <span class="quick-icon">＋</span>
+        <h3>Generate Certificate</h3>
+        <p>Create a new sample certificate.</p>
+    </a>
+
+    <a href="{{ url_for('records') }}" class="quick-card">
+        <span class="quick-icon">▤</span>
+        <h3>Certificate Records</h3>
+        <p>View and download saved records.</p>
+    </a>
+
+    <a href="{{ url_for('verify') }}" class="quick-card">
+        <span class="quick-icon">✓</span>
+        <h3>Verify Certificate</h3>
+        <p>Check a certificate ID.</p>
+    </a>
+</section>
+
+<section class="section-title">
+    <span class="eyebrow">LATEST ACTIVITY</span>
+    <h2>Recent certificates</h2>
+</section>
+
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Certificate ID</th>
+            <th>Student</th>
+            <th>Course</th>
+            <th>Issue Date</th>
+            <th>PDF</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in certificates[:5] %}
+        <tr>
+            <td>{{ item.certificate_id }}</td>
+            <td>{{ item.student_name }}</td>
+            <td>{{ item.course }}</td>
+            <td>{{ item.issue_date }}</td>
+            <td>
+                <a href="{{ url_for('download_pdf', certificate_id=item.certificate_id) }}">
+                    Download
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="5" class="empty">No certificates generated yet.</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}

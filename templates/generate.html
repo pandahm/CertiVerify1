@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Generate Certificate | CertiVerify{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">CREATE NEW RECORD</span>
+    <h1>Generate Certificate</h1>
+    <p>Enter the details below to create a sample certificate.</p>
+</section>
+
+<form method="POST" class="form-card" id="certificateForm">
+
+    <label for="student_name">Student Name *</label>
+    <input type="text" id="student_name" name="student_name"
+           placeholder="Enter student name"
+           maxlength="100" required>
+
+    <label for="course">Course / Certificate Title *</label>
+    <input type="text" id="course" name="course"
+           placeholder="Enter course name"
+           maxlength="150" required>
+
+    <label for="department">Department</label>
+    <input type="text" id="department" name="department"
+           placeholder="Enter department"
+           maxlength="100">
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description"
+              placeholder="Enter achievement description"
+              maxlength="500" rows="4"></textarea>
+
+    <p class="form-hint">
+        A unique certificate ID and issue date will be generated automatically.
+    </p>
+
+    <button type="submit" class="button">
+        Generate & Download PDF
+    </button>
+
+</form>
+
+{% endblock %}

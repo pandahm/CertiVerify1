@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Verify Certificate | CertiVerify{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">AUTHENTICITY CHECK</span>
+    <h1>Verify Certificate</h1>
+    <p>Enter a certificate ID to find its database record.</p>
+</section>
+
+<form method="POST" action="{{ url_for('verify') }}" class="form-card">
+    <label for="certificate_id">Certificate ID</label>
+
+    <input type="text"
+           id="certificate_id"
+           name="certificate_id"
+           placeholder="Example: CV-1234567890"
+           required>
+
+    <button type="submit" class="button">
+        Verify Certificate
+    </button>
+</form>
+
+{% if searched %}
+    {% if certificate %}
+        <section class="result-card success-result">
+            <div class="result-icon">✓</div>
+            <h2>Certificate Record Found</h2>
+            <p>This certificate ID matches a record in the demo database.</p>
+
+            <div class="details">
+                <p><strong>Certificate ID:</strong> {{ certificate.certificate_id }}</p>
+                <p><strong>Student:</strong> {{ certificate.student_name }}</p>
+                <p><strong>Course:</strong> {{ certificate.course }}</p>
+                <p><strong>Department:</strong> {{ certificate.department or "-" }}</p>
+                <p><strong>Issue Date:</strong> {{ certificate.issue_date }}</p>
+            </div>
+
+            <a class="button"
+               href="{{ url_for('download_pdf', certificate_id=certificate.certificate_id) }}">
+                Download PDF
+            </a>
+        </section>
+    {% else %}
+        <section class="result-card error-result">
+            <h2>No Matching Record</h2>
+            <p>This certificate ID was not found in the demo database.</p>
+        </section>
+    {% endif %}
+{% endif %}
+
+{% endblock %}

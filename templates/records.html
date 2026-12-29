@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Records | CertiVerify{% endblock %}
+
+{% block content %}
+
+<section class="page-heading">
+    <span class="eyebrow">DATABASE MANAGEMENT</span>
+    <h1>Certificate Records</h1>
+    <p>All generated certificate records are displayed here.</p>
+</section>
+
+<div class="table-container">
+<table>
+    <thead>
+        <tr>
+            <th>Certificate ID</th>
+            <th>Student Name</th>
+            <th>Course</th>
+            <th>Department</th>
+            <th>Issue Date</th>
+            <th>Download</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for item in certificates %}
+        <tr>
+            <td>{{ item.certificate_id }}</td>
+            <td>{{ item.student_name }}</td>
+            <td>{{ item.course }}</td>
+            <td>{{ item.department or "-" }}</td>
+            <td>{{ item.issue_date }}</td>
+            <td>
+                <a href="{{ url_for('download_pdf', certificate_id=item.certificate_id) }}">
+                    PDF
+                </a>
+            </td>
+        </tr>
+        {% else %}
+        <tr>
+            <td colspan="6" class="empty">
+                No certificate records found.
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+</div>
+
+{% endblock %}
